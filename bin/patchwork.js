@@ -42,6 +42,11 @@ program
     await run(issueUrl, { ...opts, maxRetries: parseInt(opts.maxRetries, 10) });
   });
 
+process.on('unhandledRejection', (err) => {
+  console.error(`\n${err.message || err}`);
+  process.exit(1);
+});
+
 program.parse();
 
 if (!process.argv.slice(2).length) {
