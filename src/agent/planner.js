@@ -1,8 +1,11 @@
 import { askJSON } from '../lib/claude.js';
 import { buildTreeString, readRelevantFiles } from './mapper.js';
+import { gatherContext } from './context.js';
 
 export async function plan(issue, repoMap, { onProgress } = {}) {
   if (onProgress) onProgress('Generating fix plan...');
+
+  const context = gatherContext(repoMap, issue);
 
   const treeStr = buildTreeString(repoMap.fileTree);
 
@@ -19,10 +22,20 @@ export async function plan(issue, repoMap, { onProgress } = {}) {
 
   const issueContext = formatIssue(issue);
 
+  const contextInfo = [
+    `Language: ${context.language}`,
+    context.framework ? `Framework: ${context.framework}` : null,
+    context.linter ? `Linter: ${context.linter}` : null,
+    `Has tests: ${context.hasTests ? 'yes (' + context.testDirs.join(', ') + ')' : 'no'}`,
+  ].filter(Boolean).join('\n');
+
   const prompt = `You are an autonomous coding agent. Analyze this GitHub issue and the repository structure, then create a plan to fix it.
 
 ## Issue
 ${issueContext}
+
+## Project Info
+${contextInfo}
 
 ## Repository Structure
 \`\`\`
