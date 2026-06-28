@@ -1,0 +1,35 @@
+{
+  "name": "patchwork",
+  "version": "0.1.0",
+  "description": "Give it a GitHub issue, get back a pull request. Autonomous AI agent that clones, plans, codes, tests, and opens PRs.",
+  "type": "module",
+  "bin": {
+    "patchwork": "./bin/patchwork.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "github",
+    "ai",
+    "agent",
+    "pull-request",
+    "autonomous",
+    "claude",
+    "issue",
+    "code-generation"
+  ],
+  "author": "Zohaib <zohaiblazuli>",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "execa": "^9.6.1",
+    "glob": "^11.0.0",
+    "inquirer": "^12.6.0",
+    "octokit": "^5.0.5",
+    "ora": "^8.2.0",
+    "simple-git": "^3.27.0"
+  }
+}
