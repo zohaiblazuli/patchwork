@@ -23,6 +23,14 @@ program
   });
 
 program
+  .command('status')
+  .description('Check if credentials are configured and valid')
+  .action(async () => {
+    const { validate } = await import('../src/commands/validate.js');
+    await validate();
+  });
+
+program
   .argument('<issue-url>', 'GitHub issue URL (e.g. https://github.com/user/repo/issues/42)')
   .option('--dry-run', 'plan the fix but don\'t push or open PR')
   .option('--branch <name>', 'custom branch name')
