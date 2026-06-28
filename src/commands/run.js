@@ -6,6 +6,7 @@ import { getApiKey, getGitHubToken } from '../lib/config.js';
 import { cloneAndMap } from '../agent/mapper.js';
 import { plan } from '../agent/planner.js';
 import { applyChanges } from '../agent/coder.js';
+import { printSummary } from '../lib/progress.js';
 import { runTests } from '../agent/tester.js';
 import { reviewChanges } from '../agent/reviewer.js';
 
@@ -189,7 +190,8 @@ export async function run(issueUrl, opts) {
     );
     spinner.succeed('Commented on issue');
 
-    console.log(chalk.bold.green(`\n✓ Done! PR: ${pr.url}\n`));
+    console.log(printSummary({ issue, plan: fixPlan, applied, testResult: null, review, pr }));
+    console.log(chalk.bold.green(`✓ Done! PR: ${pr.url}\n`));
 
   } finally {
     try {
